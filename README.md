@@ -38,7 +38,7 @@ python3 generate_ecmwf_europe_gallery.py --auto-latest --model both --view all
 python3 generate_ukmo_hd_gallery.py --auto-latest --view all
 ```
 
-Use `--only-fhrs`, `--only-slugs`, `--view`, or `--format` (`png8`, `png`, `webp`, `webp_lossless`) for smaller test runs.
+Use `--only-fhrs`, `--only-slugs`, `--view`, or `--format` (`png8`, `png`, `webp`, `webp_lossless`) for smaller test runs. See [PARAMETERS.md](PARAMETERS.md) for the full list of map slugs, units, and definitions.
 
 ## Data licenses
 

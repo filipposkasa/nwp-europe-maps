@@ -1087,7 +1087,6 @@ def create_ukmo_figure(
 
     left_x = 0.072 if has_sq else 0.018
     right_x = 0.790 if has_lg else 0.986
-    x_shift = left_x - 0.072
 
     title_txt = fig.text(left_x, row1_y, title, fontsize=10.1, fontweight="bold", color="#0f2942", ha="left", va="center")
     sub_txt = (
@@ -1099,18 +1098,12 @@ def create_ukmo_figure(
         else None
     )
 
-    is_ng = proj.view_name == "north_greece_zoom"
-    fig.text(
+    badge_txt = fig.text(
         left_x, row2_y, proj.domain_badge,
-        fontsize=5.9 if is_ng else 6.4, fontweight="bold", color="white", ha="left", va="center",
+        fontsize=6.4, fontweight="bold", color="white", ha="left", va="center",
         bbox=dict(boxstyle="round,pad=0.24", facecolor="#0f2942", edgecolor="none"),
     )
-    meta_x = (0.258 if is_ng else 0.184) + x_shift
     run_str = init_dt.strftime("%d/%m %HZ")
-    fig.text(
-        meta_x, row2_y, f"UKMO HD 10km  |  Run: {run_str}",
-        fontsize=6.6, color="#334e68", ha="left", va="center",
-    )
     valid_pill = valid_pill_override or f"Valid: {valid_dt.strftime('%a %d %b %Y %HZ')} (+{fhr}h)"
     fig.text(
         right_x, row2_y, valid_pill,
@@ -1131,6 +1124,12 @@ def create_ukmo_figure(
 
     # Guard against header title/subtitle overlapping the right-side logo or edge
     hdr_renderer = _get_agg_renderer(fig, ax)
+    badge_txt.update_bbox_position_size(hdr_renderer)
+    badge_x1 = badge_txt.get_bbox_patch().get_window_extent(hdr_renderer).transformed(fig.transFigure.inverted()).x1
+    fig.text(
+        badge_x1 + 0.013, row2_y, f"UKMO HD 10km  |  Run: {run_str}",
+        fontsize=6.6, color="#334e68", ha="left", va="center",
+    )
     for txt_obj, min_fs in ((title_txt, 7.6), (sub_txt, 5.6)):
         if txt_obj is None:
             continue

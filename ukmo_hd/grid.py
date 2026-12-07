@@ -564,10 +564,10 @@ class GreeceLCCProjector(BaseUkmoProjector):
 
 
 class NorthGreeceLCCProjector(BaseUkmoProjector):
-    """Northern Greece Kavala-Drama HD LCC (`north_greece_zoom`, 1600x1450 px, 1 hPa MSLP, 1:10m vectors)."""
+    """Northern Greece HD LCC (`north_greece_zoom`, 1600x1450 px, 1 hPa MSLP, 1:10m vectors)."""
 
     view_name = "north_greece_zoom"
-    domain_badge = "N. GREECE · KAVALA-DRAMA"
+    domain_badge = "NORTHERN GREECE"
     subgrid_name = "gr"
     sub_lat0, sub_lon0 = GR_LAT0, GR_LON0
     sub_ny, sub_nx = GR_NY, GR_NX
