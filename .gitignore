@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+europe_gallery/
+ukmo_gallery/
+assets/era5_clim_1990_2019_nh.npz
+assets/logo.png
+assets/sqlogo.png
+.DS_Store
